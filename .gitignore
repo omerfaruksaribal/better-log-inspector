@@ -1,0 +1,8 @@
+node_modules
+.DS_Store
+
+
+# Embedded DuckDB database and temp upload storage (created at runtime)
+backend/logs.db
+backend/*.db.wal
+backend/uploads/

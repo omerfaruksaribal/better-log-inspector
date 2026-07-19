@@ -1,0 +1,656 @@
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: block;
+}
+
+:root {
+  --lv-bg: #0b0e13;
+  --lv-surface: #141922;
+  --lv-surface-2: #1b212c;
+  --lv-border: #262d38;
+  --lv-text: #d7dbe0;
+  --lv-muted: #7c8592;
+  --lv-accent: #38bdf8;
+  --lv-on-accent: #071019;
+  --lv-error: #f87171;
+  --lv-warn: #fbbf24;
+  --lv-info: #818cf8;
+  --lv-stripe: transparent;
+  --lv-scrollbar-thumb: #262d38;
+  --lv-mono:
+    ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --lv-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-theme='light'] {
+  --lv-bg: #f7f8fa;
+  --lv-surface: #ffffff;
+  --lv-surface-2: #eef0f3;
+  --lv-border: #dde1e6;
+  --lv-text: #14171a;
+  --lv-muted: #6b7280;
+  --lv-accent: #0284c7;
+  --lv-on-accent: #ffffff;
+  --lv-error: #dc2626;
+  --lv-warn: #b45309;
+  --lv-info: #4f46e5;
+  --lv-stripe: #f2f3f5;
+  --lv-scrollbar-thumb: #d1d5db;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--lv-bg);
+  color: var(--lv-text);
+  font-family: var(--lv-sans);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.lv-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.lv-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.lv-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lv-brand h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.lv-spacer {
+  flex: 1;
+}
+
+.lv-btn {
+  font-family: var(--lv-sans);
+  font-size: 13px;
+  font-weight: 550;
+  padding: 9px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid var(--lv-border);
+  background: var(--lv-surface);
+  color: var(--lv-text);
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    opacity 0.15s;
+}
+.lv-btn:hover:not(:disabled) {
+  background: var(--lv-surface-2);
+  border-color: var(--lv-border);
+}
+.lv-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.lv-btn-danger {
+  color: var(--lv-error);
+  border-color: color-mix(in srgb, var(--lv-error) 35%, transparent);
+  background: color-mix(in srgb, var(--lv-error) 8%, transparent);
+}
+.lv-btn-danger:hover {
+  background: color-mix(in srgb, var(--lv-error) 16%, transparent);
+}
+
+.lv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 14px;
+}
+.lv-page {
+  font-family: var(--lv-mono);
+  font-size: 13px;
+  color: var(--lv-muted);
+  min-width: 92px;
+  text-align: center;
+}
+.lv-loading {
+  font-family: var(--lv-mono);
+  font-size: 12px;
+  color: var(--lv-accent);
+}
+
+/* ── Table ── */
+.lv-tablewrap {
+  position: relative;
+  border: 1px solid var(--lv-border);
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 78vh;
+  background: var(--lv-surface);
+}
+
+.lv-tablewrap-popover-space {
+  min-height: 380px;
+}
+
+.lv-tablewrap::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.lv-tablewrap::-webkit-scrollbar-thumb {
+  background: var(--lv-scrollbar-thumb);
+  border-radius: 8px;
+  border: 2px solid var(--lv-surface);
+}
+.lv-tablewrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lv-td-stripe {
+  border-left: 3px solid transparent;
+}
+.lv-stripe-error {
+  border-left-color: var(--lv-error);
+}
+.lv-stripe-warning {
+  border-left-color: var(--lv-warn);
+}
+.lv-stripe-info {
+  border-left-color: var(--lv-info);
+}
+
+.lv-ts-date {
+  color: var(--lv-muted);
+  display: block;
+  margin-bottom: 3px;
+}
+.lv-ts-time {
+  color: var(--lv-text);
+  display: block;
+}
+.lv-service {
+  color: var(--lv-accent);
+}
+.lv-request {
+  color: var(--lv-muted);
+}
+.lv-msg {
+  color: var(--lv-text);
+  max-width: 520px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lv-src {
+  color: var(--lv-muted);
+  font-size: 11px;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+
+.lv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.lv-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.lv-badge-error {
+  color: var(--lv-error);
+  background: color-mix(in srgb, var(--lv-error) 12%, transparent);
+}
+.lv-badge-warning {
+  color: var(--lv-warn);
+  background: color-mix(in srgb, var(--lv-warn) 12%, transparent);
+}
+.lv-badge-info {
+  color: var(--lv-info);
+  background: color-mix(in srgb, var(--lv-info) 12%, transparent);
+}
+
+.lv-empty {
+  border: 1px dashed var(--lv-border);
+  border-radius: 12px;
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--lv-muted);
+  font-size: 14px;
+  background: var(--lv-surface);
+}
+
+/* Virtualized table (react-window) */
+.lv-vheader {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--lv-surface-2);
+  border-bottom: 1px solid var(--lv-border);
+  font-family: var(--lv-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lv-muted);
+}
+.lv-vheader-cell {
+  padding: 13px 16px;
+}
+.lv-vlist {
+  width: 100%;
+  height: calc(78vh - 46px);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.lv-vrow {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--lv-border);
+  box-sizing: border-box;
+  font-family: var(--lv-mono);
+  font-size: 13.5px;
+  background: transparent;
+}
+.lv-vrow-odd {
+  background: var(--lv-stripe);
+}
+.lv-vrow:hover {
+  background: var(--lv-surface-2);
+}
+
+.lv-vcell {
+  padding: 10px 16px;
+  box-sizing: border-box;
+}
+
+.lv-col-timestamp {
+  width: 180px;
+  flex-shrink: 0;
+}
+.lv-col-level {
+  width: 110px;
+  flex-shrink: 0;
+}
+.lv-col-service {
+  width: 150px;
+  flex-shrink: 0;
+}
+.lv-col-request {
+  width: 150px;
+  flex-shrink: 0;
+}
+
+.lv-cell-clip {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.lv-col-message {
+  flex-grow: 1;
+  min-width: 300px;
+}
+.lv-col-source {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.lv-vheader-filterable {
+  position: relative;
+  padding: 0;
+}
+.lv-vheader-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 11px 14px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.lv-vheader-btn:hover {
+  background: color-mix(in srgb, var(--lv-text) 6%, transparent);
+}
+.lv-vheader-btn-active {
+  color: var(--lv-accent);
+}
+.lv-vheader-btn-active::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lv-accent);
+}
+
+.lv-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 10;
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 12px;
+}
+.lv-popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lv-popover-title {
+  font-family: var(--lv-sans);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lv-muted);
+}
+.lv-popover-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+.lv-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--lv-mono);
+  font-size: 12.5px;
+  color: var(--lv-text);
+  cursor: pointer;
+}
+.lv-popover-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--lv-sans);
+  font-size: 11px;
+  color: var(--lv-muted);
+}
+.lv-popover-input {
+  font-family: var(--lv-mono);
+  font-size: 12.5px;
+  color: var(--lv-text);
+  background: var(--lv-surface-2);
+  border: 1px solid var(--lv-border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.lv-popover-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+.lv-btn-primary {
+  background: var(--lv-accent);
+  border-color: var(--lv-accent);
+  color: var(--lv-on-accent);
+}
+.lv-btn-primary:hover {
+  opacity: 0.9;
+}
+.lv-btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lv-vheader-inner {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+}
+.lv-vheader-inner .lv-vheader-btn {
+  flex: 1;
+  width: auto;
+}
+
+.lv-sort-btn {
+  all: unset;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  cursor: pointer;
+  color: var(--lv-muted);
+  font-size: 10px;
+  box-sizing: border-box;
+}
+.lv-sort-btn:hover {
+  color: var(--lv-accent);
+}
+
+.lv-popover-error {
+  font-family: var(--lv-sans);
+  font-size: 11px;
+  color: var(--lv-error);
+}
+
+.lv-empty-inline {
+  border: none;
+  border-radius: 0;
+}
+.lv-empty-clear-btn {
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* react-datepicker — styled via the theme tokens, so it adapts to both themes automatically */
+.react-datepicker-popper {
+  z-index: 50;
+}
+
+.react-datepicker {
+  font-family: var(--lv-sans);
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.react-datepicker__header {
+  background: var(--lv-surface-2);
+  border-bottom: 1px solid var(--lv-border);
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker-time__header {
+  color: var(--lv-text);
+}
+.react-datepicker__day {
+  color: var(--lv-text);
+}
+.react-datepicker__day:hover {
+  background: var(--lv-surface-2);
+}
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: var(--lv-accent);
+  color: var(--lv-on-accent);
+}
+.react-datepicker__day--outside-month {
+  color: var(--lv-muted);
+}
+.react-datepicker__navigation-icon::before {
+  border-color: var(--lv-muted);
+}
+.react-datepicker__triangle {
+  display: none;
+}
+
+.react-datepicker__time-container {
+  border-left: 1px solid var(--lv-border);
+}
+.react-datepicker__time,
+.react-datepicker__time-box {
+  background: var(--lv-surface);
+}
+.react-datepicker__time-list-item {
+  color: var(--lv-text);
+}
+.react-datepicker__time-list-item:hover {
+  background: var(--lv-surface-2) !important;
+}
+.react-datepicker__time-list-item--selected {
+  background: var(--lv-accent) !important;
+  color: var(--lv-on-accent) !important;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#lv-datepicker-portal {
+  position: relative;
+  z-index: 100;
+}
+
+.lv-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 14, 19, 0.85);
+  backdrop-filter: blur(2px);
+}
+
+.lv-drop-message {
+  font-family: var(--lv-sans);
+  font-size: 28px;
+  font-weight: 650;
+  color: var(--lv-accent);
+  border: 2px dashed var(--lv-accent);
+  border-radius: 16px;
+  padding: 48px 72px;
+}
+.lv-drop-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--lv-text);
+  font-family: var(--lv-mono);
+}
+.lv-drop-progress-text {
+  font-size: 16px;
+  font-weight: 600;
+}
+.lv-drop-progress-eta {
+  font-size: 13px;
+  color: var(--lv-muted);
+}
+.lv-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--lv-border);
+  border-top-color: var(--lv-accent);
+  border-radius: 50%;
+  animation: lv-spin 0.8s linear infinite;
+}
+@keyframes lv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.lv-upload-summary {
+  background: var(--lv-surface);
+  border: 1px solid var(--lv-border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.lv-upload-summary-title {
+  font-family: var(--lv-sans);
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--lv-text);
+}
+.lv-upload-summary-fail-list {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 160px;
+  overflow-y: auto;
+  font-family: var(--lv-mono);
+  font-size: 12px;
+  color: var(--lv-error);
+}
+.lv-upload-summary-fail-list li {
+  margin-bottom: 4px;
+}
+
+.lv-error-fallback {
+  border: 1px solid var(--lv-error);
+  border-radius: 12px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--lv-surface);
+}
+.lv-error-fallback-title {
+  font-family: var(--lv-sans);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lv-error);
+  margin-bottom: 8px;
+}
+.lv-error-fallback-detail {
+  font-family: var(--lv-mono);
+  font-size: 12px;
+  color: var(--lv-muted);
+  margin-bottom: 16px;
+}
+
+.lv-checkbox-row input[type='checkbox'],
+.lv-checkbox-row input[type='radio'] {
+  accent-color: var(--lv-accent);
+}
